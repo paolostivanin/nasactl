@@ -536,6 +536,23 @@ ENTITIES = {
         "fsv": True,
         "entity_category": "config",
     },
+    # FSV #5021 "DHW Saving Temp" - in Economy DHW mode the unit lowers the
+    # user's DHW target by this value, so the HP stops at target - #5021 and
+    # restarts #3023 below that (Samsung MIM-E03EN p.42 and p.52). Code,
+    # signed /10 scaling and 0-40 range agree in Samsung's NASA.pdf, the
+    # Beormund and EHS Sentinel catalogues and S-Net Pro (default 5).
+    "dhw_saving_temp": {
+        "type": "number",
+        "code": 0x427C,
+        "min": 0, "max": 40, "step": 1,
+        "unit": "°C",
+        "device_class": "temperature",
+        "icon": "mdi:leaf",
+        "divisor": 10,
+        "signed": True,
+        "fsv": True,
+        "entity_category": "config",
+    },
 
     # --- FSV: Heating priority ---
     "heating_priority_changeover_temp": {

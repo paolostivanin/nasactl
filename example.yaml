@@ -226,6 +226,10 @@ nasactl:
         name: "HP Temp Diff for OFF"
       hp_temp_diff_on:
         name: "HP Temp Diff for ON"
+      # FSV #5021: Economy DHW mode lowers the target by this much.
+      # E.g. target 50, #5021 = 5, #3023 = 5: HP stops at 45, restarts at 40.
+      dhw_saving_temp:
+        name: "DHW Saving Temp"
 
       # --- FSV: Heating / DHW priority ---
       heating_dhw_priority:
