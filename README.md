@@ -140,7 +140,7 @@ Structure messages (type bits 9–10 = 3, e.g. 0x46xx) are rejected: units answe
 
 ### Number Ranges
 
-Number entities use the `min`/`max`/`step` defined in `const.py`. Some FSV limits depend on the outdoor unit — Samsung MIM-E03EN gives maximums of 65/70/75 °C for #1031 and #2021–#2032 and 55/63/70 °C for #3021, above the defaults here — so a unit can report a value outside the default range. Override the range per entity:
+Number entities use the `min`/`max`/`step` defined in `const.py`. Some FSV limits depend on the outdoor unit — Samsung MIM-E03EN gives maximums of 65/70/75 °C for #1031 and #2021–#2032 and 55/63/70 °C for #3021, above the defaults here — so a unit can report a value outside the default range. Older R410A hydro units go the other way: their manual (DB68-07003A) caps #3021 at 50 °C and #3023 at 20 °C, below the defaults here, and the unit rejects higher values. Override the range per entity:
 
 ```yaml
 - address: "20.00.00"
