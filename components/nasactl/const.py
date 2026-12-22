@@ -554,6 +554,35 @@ ENTITIES = {
         "entity_category": "config",
     },
 
+    # --- FSV: DHW / space heating time sharing ---
+    # FSV #3025/#3026 - only while DHW and space heating are requested at the
+    # same time: DHW runs at most #3025, then space heating at most #3026
+    # before DHW gets the heat pump back. Either one alone runs until it
+    # reaches its target (Samsung DB68-07003A and MIM-E03EN). Codes, unsigned
+    # minutes and ranges agree in Samsung's NASA.pdf, the Beormund and EHS
+    # Sentinel catalogues and both manuals (defaults 30 min / 3 h).
+    "dhw_max_operation_time": {
+        "type": "number",
+        "code": 0x4264,
+        "min": 5, "max": 95, "step": 5,
+        "unit": "min",
+        "device_class": "duration",
+        "icon": "mdi:timer",
+        "fsv": True,
+        "entity_category": "config",
+    },
+    "heating_max_operation_time": {
+        "type": "number",
+        "code": 0x4265,
+        "min": 0.5, "max": 10, "step": 0.5,
+        "unit": "h",
+        "device_class": "duration",
+        "icon": "mdi:timer",
+        "divisor": 60,
+        "fsv": True,
+        "entity_category": "config",
+    },
+
     # --- FSV: Heating priority ---
     "heating_priority_changeover_temp": {
         "type": "number",

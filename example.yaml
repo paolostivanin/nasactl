@@ -231,6 +231,13 @@ nasactl:
       dhw_saving_temp:
         name: "DHW Saving Temp"
 
+      # --- FSV: DHW / space heating time sharing (FSV #3025/#3026) ---
+      # Only when both call: DHW runs at most this long, then heating does
+      dhw_max_operation_time:
+        name: "DHW Max Operation Time"
+      heating_max_operation_time:
+        name: "Heating Max Operation Time"
+
       # --- FSV: Heating / DHW priority ---
       heating_dhw_priority:
         name: "Heating DHW Priority"
