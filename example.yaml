@@ -232,7 +232,11 @@ nasactl:
         name: "DHW Saving Temp"
 
       # --- FSV: DHW / space heating time sharing (FSV #3025/#3026) ---
-      # Only when both call: DHW runs at most this long, then heating does
+      # These only apply while DHW and space heating both want the heat pump.
+      # They then take turns: DHW for up to #3025 (default 30 min), heating
+      # for up to #3026 (default 3 h), then DHW again. When only one of them
+      # is calling, it runs until it reaches its target, so #3026 does NOT
+      # limit how long the house is heated.
       dhw_max_operation_time:
         name: "DHW Max Operation Time"
       heating_max_operation_time:

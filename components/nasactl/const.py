@@ -558,9 +558,10 @@ ENTITIES = {
     # FSV #3025/#3026 - only while DHW and space heating are requested at the
     # same time: DHW runs at most #3025, then space heating at most #3026
     # before DHW gets the heat pump back. Either one alone runs until it
-    # reaches its target (Samsung DB68-07003A and MIM-E03EN). Codes, unsigned
-    # minutes and ranges agree in Samsung's NASA.pdf, the Beormund and EHS
-    # Sentinel catalogues and both manuals (defaults 30 min / 3 h).
+    # reaches its target (Samsung DB68-07003A and MIM-E03EN), so #3026 is the
+    # longest DHW can be kept waiting, not a limit on space heating. Codes,
+    # unsigned minutes and ranges agree in Samsung's NASA.pdf, the Beormund
+    # and EHS Sentinel catalogues and both manuals (defaults 30 min / 3 h).
     "dhw_max_operation_time": {
         "type": "number",
         "code": 0x4264,
